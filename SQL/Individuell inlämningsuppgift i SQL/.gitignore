@@ -1,0 +1,16 @@
+# Virtuell Python-miljö
+.venv/
+
+# Automatiskt genererade Python-filer
+__pycache__/
+*.pyc
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Lokala inställningar och känsliga uppgifter
+.env
+.vscode/
+
+# Databasbackuper
+*.bak
