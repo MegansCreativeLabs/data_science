@@ -171,26 +171,69 @@ B101 förekommer två gånger eftersom samma bokexemplar kan lånas flera gånge
 
 ---
 
-## 4. Entitet och attribut
+## 4. Entiteter och attribut
 
-En **entitet (entity)** är något vi behöver hålla reda på, exempelvis en kund, produkt eller utlåning.
+När vi planerar en databas behöver vi först bestämma **vad** vi vill lagra information om och **vilka egenskaper** vi vill spara.
 
-En **entitetstyp (entity type)** beskriver en kategori av liknande entiteter, exempelvis Medlem. En viss medlem är en **entitetsförekomst (entity instance)**.
+I biblioteket behöver vi exempelvis information om medlemmar, bokexemplar och utlåningar.
 
-Ett **attribut (attribute)** är en egenskap som beskriver en entitet.
+### 4.1 Entitet (Entity)
 
-| Begrepp | Biblioteksexempel |
+En **entitet** är något som vi vill hålla reda på i databasen. Det kan vara en person, ett föremål, en plats eller en händelse.
+
+Vi skiljer mellan två begrepp:
+
+- **Entitetstyp (entity type):** En kategori av liknande entiteter, exempelvis Medlem.
+- **Entitetsförekomst (entity instance):** En specifik entitet inom kategorin, exempelvis medlem M31.
+
+Tänk på entitetstypen som en mall för vilken sorts information vi ska lagra. Entitetsförekomsten är däremot en enskild medlem, ett enskilt bokexemplar eller ett enskilt utlåningstillfälle.
+
+### 4.2 Attribut (Attribute)
+
+Ett **attribut** är en egenskap som beskriver en entitet.
+
+För en medlem kan vi exempelvis behöva spara medlemsnummer, namn och ort.
+
+Ett **attributvärde (attribute value)** är den faktiska informationen för en viss entitetsförekomst. För medlem M31 har attributet Namn exempelvis värdet Alex.
+
+### 4.3 Från begrepp till tabell
+
+Vi använder samma medlemmar som i nästa avsnitt om relationer mellan tabeller.
+
+**Medlemmar**
+
+| MedlemID | Namn |
 |---|---|
-| Entitetstyp | Medlem |
-| Entitetsförekomst | Medlem M31 |
-| Attribut | Namn |
-| Attributvärde | Alex |
+| M21 | Alex |
+| M22 | Sam |
+| M31 | Alex |
 
-I en enkel tabellmodell motsvarar en entitetstyp ofta en tabell, entitetsförekomsterna dess rader och attributen dess kolumner. I en mer avancerad databasmodell kan även händelser och kopplingar representeras av egna tabeller.
+```text
+MEDLEMMAR                             ← entitetstyp (tabell)
 
-### 4.1 Från verkligheten till en databas
+MedlemID           Namn               ← attribut (kolumner)
+─────────────────────────
+M21                Alex
+M22                Sam
+M31                Alex               ← entitetsförekomst (rad)
+                   └──┘
+             attributvärde (cellens innehåll)
+```
 
-Tänk att ett bibliotek behöver hålla reda på sina medlemmar, böcker och lån.
+Så här hänger begreppen inom databasmodellering ihop med de begrepp vi redan känner igen från en tabell:
+
+| Begrepp | Representation i en enkel tabellmodell | Biblioteksexempel |
+|---|---|---|
+| Entitetstyp | Tabell | Medlemmar |
+| Entitetsförekomst | Rad | Medlem M31 |
+| Attribut | Kolumn | Namn |
+| Attributvärde | Värde i en cell | Alex |
+
+**Förklaring:** M21 och M31 har samma namn, men representerar två olika entitetsförekomster. Medlemsnumret identifierar vilken medlem vi menar.
+
+### 4.4 Från verkligheten till en databas
+
+När biblioteket ska planera sin databas börjar vi med tre entitetstyper: Medlem, Bokexemplar och Utlåning. Under varje entitetstyp listar vi vilka attribut som kan behövas.
 
 ```text
 MEDLEM          BOKEXEMPLAR          UTLÅNING
@@ -201,7 +244,21 @@ MEDLEM          BOKEXEMPLAR          UTLÅNING
                                          └─ Lånedatum
 ```
 
-Fråga först **vilka saker verksamheten behöver information om**. Därefter bestämmer du vilka egenskaper som behöver sparas om dem.
+- Medlem beskriver en person.
+- Bokexemplar beskriver ett specifikt exemplar av en bok.
+- Utlåning beskriver en händelse där en medlem lånar ett bokexemplar.
+
+I en enkel tabellmodell motsvarar en entitetstyp ofta en tabell. Även händelser och kopplingar kan representeras av egna tabeller.
+
+### 4.5 Varför behöver vi dessa begrepp?
+
+Innan vi börjar skapa tabeller i SQL behöver vi identifiera:
+
+1. **Vad behöver vi lagra information om?** → Entitetstyper.
+2. **Vilka egenskaper behöver vi spara?** → Attribut.
+3. **Hur hör entitetstyperna ihop?** → Relationer.
+
+Detta är grunden för databasmodellering. I nästa avsnitt tittar vi på hur vi kan koppla samman medlemmar och utlåningar med hjälp av deras ID-värden.
 
 ---
 
